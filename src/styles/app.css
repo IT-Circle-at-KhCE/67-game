@@ -1448,10 +1448,58 @@ h3 {
   justify-content: center;
 }
 
-.auto-return {
+.results-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4vw;
+  min-height: 0;
+}
+
+.has-photo .final-score {
+  font-size: min(28vh, 15vw);
+}
+
+.has-photo .title-name {
+  font-size: clamp(1.3rem, 2.6vw, 3rem);
+}
+
+.snapshot {
   margin: 0;
-  font-size: 0.85rem;
-  color: var(--muted);
+  padding: 12px 12px 0;
+  background: var(--paper);
+  border-radius: 6px;
+  box-shadow: 10px 10px 0 var(--six);
+  transform: rotate(-3deg);
+  animation: snapshot-drop 0.5s ease-out both;
+}
+
+.snapshot img {
+  display: block;
+  height: min(50vh, 27vw);
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 3px;
+  background: var(--ink-2);
+}
+
+.snapshot figcaption {
+  padding: 0.5em 0 0.55em;
+  font-family: var(--display);
+  font-size: clamp(0.95rem, 1.5vw, 1.6rem);
+  color: var(--ink);
+  letter-spacing: 0.04em;
+}
+
+@keyframes snapshot-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px) rotate(-12deg) scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-3deg);
+  }
 }
 
 .confetti {

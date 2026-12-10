@@ -111,9 +111,6 @@ export function OperatorPanel() {
               </div>
               <NumberField field="durationSec" min={5} max={120} step={1} />
             </Row>
-            <Row label="Auto-return" hint="Results → start screen after N seconds (0 = off)">
-              <NumberField field="autoReturnSec" min={0} max={600} step={5} />
-            </Row>
           </section>
 
           <section>

@@ -1,5 +1,6 @@
 import { sfx } from './audio/sfx';
 import { GameController } from './game/GameController';
+import { RoundSnapshot } from './game/RoundSnapshot';
 import { addEntry, leaderboardStore, nextPlayerNumber } from './leaderboard/leaderboardStore';
 import { KeyboardPoseSource } from './pose/KeyboardPoseSource';
 import { PoseEngine, type ModelOptions } from './pose/PoseEngine';
@@ -24,6 +25,8 @@ export const controller = new GameController({
   nextPlayerNumber,
   detection: detectionConfigFrom(settingsStore.get()),
 });
+
+export const roundSnapshot = new RoundSnapshot(controller, engine.video);
 
 function modelOptionsFrom(settings: Settings): ModelOptions {
   return {

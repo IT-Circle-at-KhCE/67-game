@@ -156,7 +156,7 @@ export function App() {
         {game.screen === 'home' && <HomeScreen />}
         {game.screen === 'prep' && <PrepScreen game={game} />}
         {inGame && <GameScreen game={game} />}
-        {game.screen === 'results' && game.result && <ResultsScreen result={game.result} autoReturnSec={settings.autoReturnSec} />}
+        {game.screen === 'results' && game.result && <ResultsScreen result={game.result} />}
         {game.screen === 'leaderboard' && <LeaderboardScreen />}
       </main>
 

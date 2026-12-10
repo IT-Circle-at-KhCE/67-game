@@ -14,7 +14,6 @@ export interface Settings {
   sound: boolean;
   debug: boolean;
   testMode: boolean;
-  autoReturnSec: number;
   model: ModelVariant;
   delegate: DelegatePreference;
   numPoses: number;
@@ -40,7 +39,6 @@ export const DEFAULT_SETTINGS: Settings = {
   sound: true,
   debug: false,
   testMode: false,
-  autoReturnSec: 45,
   model: 'lite',
   delegate: 'auto',
   numPoses: 1,
@@ -58,7 +56,7 @@ export const DEFAULT_SETTINGS: Settings = {
 
 const STORAGE_KEY = 'sixseven.settings.v1';
 const SCHEMA_VERSION = 3;
-const OPERATOR_CHOICES = ['durationSec', 'sensitivity', 'cameraId', 'day', 'sound', 'autoReturnSec'] as const satisfies readonly (keyof Settings)[];
+const OPERATOR_CHOICES = ['durationSec', 'sensitivity', 'cameraId', 'day', 'sound'] as const satisfies readonly (keyof Settings)[];
 
 function loadSettings(): Settings {
   try {

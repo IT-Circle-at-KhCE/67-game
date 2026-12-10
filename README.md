@@ -2,7 +2,7 @@
 
 A webcam game for the IT Circle 18th College Anniversary stall. Players stand in front of the laptop and do the "6-7" hand move, palms up and hands alternating up and down, as fast as they can for 20 seconds. Every switch scores a point.
 
-Everything runs in the browser on the laptop. The pose model, WASM runtime, fonts and sounds are bundled. There is no backend, no account and no cloud service. Camera frames never leave the browser, and nothing is recorded or stored.
+Everything runs in the browser on the laptop. The pose model, WASM runtime, fonts and sounds are bundled. There is no backend, no account and no cloud service. Camera frames never leave the browser. Nothing is recorded or saved; the only image kept is one results-screen photo, held in memory until the next round.
 
 ## Quick start
 
@@ -44,7 +44,7 @@ Use the same browser, browser profile and address (`localhost:4167`) for the who
 1. **Home**: press **Enter**, or click START.
 2. **Get in position**: type an optional nickname. Stand so your head, shoulders and both hands are inside the dashed guide, about 1.5–2.5 m from the laptop. The checklist turns green and the calibration bar fills. GO unlocks automatically once you're positioned.
 3. **3-2-1-GO**: palms up, elbows bent, then alternate one hand up and the other down. Every switch is +1. The first position you take doesn't count; only real switches do.
-4. **Results**: final score, your rank for today and all-time, and a title:
+4. **Results**: a photo of you mid 6-7, your final score, your rank for today and all-time, and a title. The results screen stays up until a volunteer moves on (Enter for the next player, R to try again). The title depends on your pace:
 
 | Pace (points per second) | Title |
 | --- | --- |
@@ -78,7 +78,7 @@ Letter shortcuts are ignored while you're typing in the name box.
 
 ## Operator panel (F2)
 
-- **Round**: event day (Day 1 / Day 2), round length (default 20 s), auto-return from results to home (default 45 s, 0 turns it off).
+- **Round**: event day (Day 1 / Day 2), round length (default 20 s).
 - **Detection**: sensitivity slider (1 strict … 10 generous), debug overlay, and **Advanced tuning** (see below), including **Processor** (Auto / GPU / CPU, default Auto).
 - **Camera**: pick a camera, see status, resolution and detection FPS, and reconnect.
 - **Display & sound**: sound effects, fullscreen, keyboard test mode.
@@ -150,7 +150,8 @@ Sensitivity maps to a swing threshold (in shoulder widths) of 0.34 at level 1, 0
 - MediaPipe WASM (`public/mediapipe/wasm`) and both pose models (`public/models`) are served by the local server. Fonts are bundled through `@fontsource`. Sounds are synthesised live with Web Audio, so there are no sound files.
 - The pose worker blocks any `fetch`/XHR that isn't to the local server. The page's security policy below doesn't apply inside workers, so the worker enforces this itself.
 - The production build carries a **Content-Security-Policy that only allows connections to the page's own address**. MediaPipe has a built-in usage-statistics logger that tries to POST to a Google endpoint once a minute. The browser blocks it, so you may see a "Refused to connect … Content Security Policy" line in DevTools. That is expected and harmless.
-- Camera frames are processed in memory, one at a time, and are never drawn to storage, recorded or sent anywhere.
+- Camera frames are processed in memory, one at a time, and are never recorded, saved or sent anywhere.
+- **Results photo**: just after the 10-second mark (or the halfway point of shorter rounds), the game keeps the frame from the next 1.5 s where the player's hands are furthest apart. It is mirrored like the live preview and shown on the results screen. It exists only in browser memory: it is discarded as soon as the next round, the next player or the home screen starts, and it is never written to disk, the leaderboard or the CSV.
 
 **Verify offline before the event:**
 
@@ -183,7 +184,7 @@ src/
   detection/   pose-agnostic gesture detector, One Euro filter, readiness/calibration
   pose/        camera + frame loop (main thread), worker client, keyboard test source
 public/pose-worker.js   MediaPipe inference worker (plain JS, loaded as-is)
-  game/        round state machine and timer, performance titles
+  game/        round state machine and timer, performance titles, results photo capture
   leaderboard/ ranking and CSV (pure) + localStorage store
   audio/       Web Audio sound effects
   screens/     Home, Prep, Game, Results, Leaderboard
